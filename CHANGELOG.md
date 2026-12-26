@@ -44,6 +44,10 @@ Bottom level categories:
 
 ### Bug Fixes
 
+#### Vulkan
+
+- Serialize shader module and pipeline creation per device to avoid driver crashes on Mali, PowerVR Rogue and PowerVR BXM-8-256 GPUs. Adapted from [Cinnabar's workaround](https://github.com/cinnabar-mc/wgpu/pull/17).
+
 #### WebGPU
 
 - Query device adapter information using the originating adapter, supporting Safari versions without GPUDevice.adapterInfo. In [#9](https://github.com/LegendsOfTaria/wgpu/pull/9).
