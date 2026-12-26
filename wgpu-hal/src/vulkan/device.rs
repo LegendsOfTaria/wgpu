@@ -16,6 +16,13 @@ use super::{conv, descriptor::DescriptorCounts, RawTlasInstance};
 use crate::TlasInstance;
 
 impl super::DeviceShared {
+    /// Shader modules and pipelines share the driver compiler. Lock only the Vulkan call.
+    fn shader_compilation_guard(&self) -> Option<parking_lot::MutexGuard<'_, ()>> {
+        self.workarounds
+            .contains(super::Workarounds::SERIALIZE_SHADER_COMPILATION)
+            .then(|| self.shader_compilation.lock())
+    }
+
     pub(super) unsafe fn create_identified_image_view(
         &self,
         info: &vk::ImageViewCreateInfo<'_>,
@@ -695,6 +702,7 @@ impl super::Device {
 
         let raw = unsafe {
             profiling::scope!("vkCreateShaderModule");
+            let _guard = self.shared.shader_compilation_guard();
             self.shared
                 .raw
                 .create_shader_module(&vk_info, None)
@@ -2203,6 +2211,7 @@ impl crate::Device for super::Device {
 
         let mut raw_vec = {
             profiling::scope!("vkCreateGraphicsPipelines");
+            let _guard = self.shared.shader_compilation_guard();
             unsafe {
                 self.shared
                     .raw
@@ -2286,6 +2295,7 @@ impl crate::Device for super::Device {
 
         let mut raw_vec = {
             profiling::scope!("vkCreateComputePipelines");
+            let _guard = self.shared.shader_compilation_guard();
             unsafe {
                 self.shared
                     .raw
@@ -2423,6 +2433,7 @@ impl crate::Device for super::Device {
             .as_ref()
             .unwrap();
         let pipelines = unsafe {
+            let _guard = self.shared.shader_compilation_guard();
             fns.create_ray_tracing_pipelines(
                 vk::DeferredOperationKHR::null(),
                 pipeline_cache,

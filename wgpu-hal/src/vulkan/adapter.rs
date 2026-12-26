@@ -2305,6 +2305,10 @@ impl super::Instance {
                 super::Workarounds::FORCE_FILL_BUFFER_WITH_SIZE_GREATER_4096_ALIGNED_OFFSET_16,
                 phd_capabilities.properties.vendor_id == db::nvidia::VENDOR,
             );
+            workarounds.set(
+                super::Workarounds::SERIALIZE_SHADER_COMPILATION,
+                needs_serialized_shader_compilation(info.vendor, &info.name),
+            );
         };
 
         if let Some(driver) = phd_capabilities.driver {
@@ -2940,6 +2944,7 @@ impl super::Adapter {
             sampler_cache: Mutex::new(super::sampler::SamplerCache::new(
                 self.private_caps.maximum_samplers,
             )),
+            shader_compilation: Mutex::new(()),
             memory_allocations_counter: Default::default(),
 
             texture_identity_factory: super::ResourceIdentityFactory::new(),
@@ -3413,6 +3418,13 @@ fn supports_bgra8unorm_storage(
     }
 }
 
+fn needs_serialized_shader_compilation(vendor: u32, name: &str) -> bool {
+    use crate::auxil::db;
+
+    vendor == db::arm::VENDOR
+        || (vendor == db::imgtec::VENDOR && (name.contains("Rogue") || name.contains("BXM-8-256")))
+}
+
 // For https://github.com/gfx-rs/wgpu/issues/4599
 // Intel iGPUs with outdated drivers can break rendering if `VK_EXT_robustness2` is used.
 // Driver version 31.0.101.2115 works, but there's probably an earlier functional version.
@@ -3558,4 +3570,29 @@ fn query_cooperative_matrix_properties(
         result.len()
     );
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::needs_serialized_shader_compilation;
+    use crate::auxil::db;
+
+    #[test]
+    fn serialize_only_affected_vulkan_compilers() {
+        for (vendor, name, expected) in [
+            (db::imgtec::VENDOR, "PowerVR Rogue GE8300", true),
+            (db::imgtec::VENDOR, "PowerVR Rogue GE8320", true),
+            (db::imgtec::VENDOR, "PowerVR BXM-8-256", true),
+            (db::imgtec::VENDOR, "PowerVR B-Series BXM-8-256", true),
+            (db::arm::VENDOR, "Mali-G57", true),
+            (db::imgtec::VENDOR, "PowerVR BXM-4-64", false),
+            (db::qualcomm::VENDOR, "PowerVR Rogue GE8320", false),
+        ] {
+            assert_eq!(
+                needs_serialized_shader_compilation(vendor, name),
+                expected,
+                "{vendor:#x} {name}"
+            );
+        }
+    }
 }
