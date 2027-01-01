@@ -52,6 +52,7 @@ Bottom level categories:
 - Reuse Vulkan framebuffers and compatible swapchain views across Android frames.
 - Expose `SurfaceTransform` for pre-rotated Vulkan presentation and report display changes when acquiring rotated Android frames.
 - Skip redundant submissions for surface textures already transitioned to presentation while still clearing unused textures.
+- Add `Device::create_render_pipeline_async` to compile pipelines off the browser main thread.
 
 ## v31.0.1 (2026-12-04)
 
