@@ -49,6 +49,7 @@ Bottom level categories:
 - Skip the GLES debug callback on Android to avoid vendor crashes during texture uploads.
 - Preserve sRGB output when presenting Android GLES frames.
 - Avoid unsupported Vulkan descriptor flags and image-view extension chains on PowerVR.
+- Reuse Vulkan framebuffers and compatible swapchain views across Android frames.
 
 ## v31.0.1 (2026-12-04)
 
