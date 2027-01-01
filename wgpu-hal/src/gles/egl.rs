@@ -1225,9 +1225,10 @@ impl Surface {
         unsafe { gl.draw_buffers(&[glow::BACK]) };
         unsafe { gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(sc.framebuffer)) };
 
-        if !matches!(self.srgb_kind, SrgbFrameBufferKind::None) {
-            // Disable sRGB conversions for `glBlitFramebuffer` as behavior does diverge between
-            // drivers and formats otherwise and we want to ensure no sRGB conversions happen.
+        // Android GLES decodes the sRGB source on blit and needs the matching encode.
+        let disable_srgb =
+            !cfg!(target_os = "android") && !matches!(self.srgb_kind, SrgbFrameBufferKind::None);
+        if disable_srgb {
             unsafe { gl.disable(glow::FRAMEBUFFER_SRGB) };
         }
 
@@ -1249,7 +1250,7 @@ impl Surface {
             )
         };
 
-        if !matches!(self.srgb_kind, SrgbFrameBufferKind::None) {
+        if disable_srgb {
             unsafe { gl.enable(glow::FRAMEBUFFER_SRGB) };
         }
 
