@@ -797,6 +797,7 @@ impl Surface {
         // concrete color space. (The full `format_capabilities` still reports
         // every color space, including HDR ones, for explicit opt-in.)
         Ok(wgt::SurfaceCapabilities {
+            current_transform: hal_caps.current_transform,
             formats: hal_caps
                 .formats
                 .iter()
@@ -995,6 +996,7 @@ impl Surface {
             *caps.maximum_frame_latency.end(),
         );
         let mut hal_config = hal::SurfaceConfiguration {
+            pre_transform: config.pre_transform,
             maximum_frame_latency,
             present_mode: config.present_mode,
             composite_alpha_mode: config.alpha_mode,

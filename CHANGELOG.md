@@ -50,6 +50,7 @@ Bottom level categories:
 - Preserve sRGB output when presenting Android GLES frames.
 - Avoid unsupported Vulkan descriptor flags and image-view extension chains on PowerVR.
 - Reuse Vulkan framebuffers and compatible swapchain views across Android frames.
+- Expose `SurfaceTransform` for pre-rotated Vulkan presentation and report display changes when acquiring rotated Android frames.
 
 ## v31.0.1 (2026-12-04)
 

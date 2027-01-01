@@ -4530,6 +4530,7 @@ impl dispatch::SurfaceInterface for WebSurface {
             ],
             // Statically set to RENDER_ATTACHMENT for now. See https://gpuweb.github.io/gpuweb/#dom-gpucanvasconfiguration-usage
             usages: wgt::TextureUsages::RENDER_ATTACHMENT,
+            current_transform: wgt::SurfaceTransform::Identity,
         }
     }
 

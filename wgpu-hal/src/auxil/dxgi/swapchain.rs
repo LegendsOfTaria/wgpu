@@ -203,6 +203,7 @@ pub(crate) fn surface_capabilities(
     };
 
     crate::SurfaceCapabilities {
+        current_transform: wgt::SurfaceTransform::Identity,
         formats,
         // See https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-setmaximumframelatency
         maximum_frame_latency: 1..=16,
