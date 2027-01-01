@@ -1073,6 +1073,7 @@ impl crate::Instance for Instance {
         let inner = self.inner.lock();
         inner.egl.make_current();
 
+        #[cfg_attr(target_os = "android", allow(unused_mut))]
         let mut gl = unsafe {
             glow::Context::from_loader_function(|name| {
                 inner
@@ -1095,6 +1096,8 @@ impl crate::Instance for Instance {
             });
         }
 
+        // Some Android drivers crash while formatting debug messages during texture uploads.
+        #[cfg(not(target_os = "android"))]
         if self.flags.contains(wgt::InstanceFlags::VALIDATION) && gl.supports_debug() {
             log::debug!("Enabling GLES debug output");
             unsafe { gl.enable(glow::DEBUG_OUTPUT) };

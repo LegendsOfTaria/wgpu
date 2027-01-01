@@ -1113,7 +1113,7 @@ unsafe impl Sync for CommandEncoder {}
 #[cfg(send_sync)]
 unsafe impl Send for CommandEncoder {}
 
-#[cfg(not(webgl))]
+#[cfg(not(any(webgl, target_os = "android")))]
 fn gl_debug_message_callback(source: u32, gltype: u32, id: u32, severity: u32, message: &str) {
     let source_str = match source {
         glow::DEBUG_SOURCE_API => "API",
