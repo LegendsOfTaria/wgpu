@@ -2642,9 +2642,14 @@ impl super::Instance {
 
         let alignments = phd_capabilities.to_hal_alignments(has_robust_buffer_access2);
 
+        // Older PowerVR drivers log a warning for every image-view usage extension.
+        let is_powervr = phd_capabilities.properties.vendor_id == db::imgtec::VENDOR
+            || phd_capabilities.is_driver(vk::DriverId::IMAGINATION_PROPRIETARY);
+
         let private_caps = super::PrivateCapabilities {
-            image_view_usage: phd_capabilities.device_api_version >= vk::API_VERSION_1_1
-                || phd_capabilities.supports_extension(khr::maintenance2::NAME),
+            image_view_usage: (phd_capabilities.device_api_version >= vk::API_VERSION_1_1
+                || phd_capabilities.supports_extension(khr::maintenance2::NAME))
+                && !is_powervr,
             // Two proprietary drivers advertise timeline semaphores that we can't rely on:
             // - VeriSilicon's, as on NXP's i.MX 8 SoCs, crashes in `vkQueueSubmit` with them.
             //   It reports `VK_DRIVER_ID_MESA_RADV` as its driver ID, so only the vendor ID

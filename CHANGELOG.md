@@ -48,6 +48,7 @@ Bottom level categories:
 - Stage GLES writes on Android without changing native reads and permit client updates to immutable copy destinations.
 - Skip the GLES debug callback on Android to avoid vendor crashes during texture uploads.
 - Preserve sRGB output when presenting Android GLES frames.
+- Avoid unsupported Vulkan descriptor flags and image-view extension chains on PowerVR.
 
 ## v31.0.1 (2026-12-04)
 
