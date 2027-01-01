@@ -954,6 +954,13 @@ impl super::Adapter {
             super::Workarounds::EMULATE_BUFFER_MAP,
             cfg!(any(webgl, Emscripten)),
         );
+        workarounds.set(
+            super::Workarounds::EMULATE_BUFFER_MAP_WRITE,
+            cfg!(target_os = "android"),
+        );
+        if cfg!(target_os = "android") {
+            log::info!("Using client-memory upload buffers on Android GLES");
+        }
 
         let r = renderer.to_lowercase();
         // Check for Mesa sRGB clear bug. See

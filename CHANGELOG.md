@@ -45,6 +45,7 @@ Bottom level categories:
 ### LoT
 
 - Match X11 windows with `GlBackendOptions::egl_native_visual_id`, allow explicit Wayland and X11 displays to present, and gate GL extensions on GLSL support.
+- Stage GLES writes on Android without changing native reads and permit client updates to immutable copy destinations.
 
 ## v31.0.1 (2026-12-04)
 
