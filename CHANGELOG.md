@@ -51,6 +51,7 @@ Bottom level categories:
 - Avoid unsupported Vulkan descriptor flags and image-view extension chains on PowerVR.
 - Reuse Vulkan framebuffers and compatible swapchain views across Android frames.
 - Expose `SurfaceTransform` for pre-rotated Vulkan presentation and report display changes when acquiring rotated Android frames.
+- Skip redundant submissions for surface textures already transitioned to presentation while still clearing unused textures.
 
 ## v31.0.1 (2026-12-04)
 
