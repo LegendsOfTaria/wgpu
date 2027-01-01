@@ -53,6 +53,7 @@ Bottom level categories:
 - Expose `SurfaceTransform` for pre-rotated Vulkan presentation and report display changes when acquiring rotated Android frames.
 - Skip redundant submissions for surface textures already transitioned to presentation while still clearing unused textures.
 - Add `Device::create_render_pipeline_async` to compile pipelines off the browser main thread.
+- Cache linked GL programs between launches on supported native drivers, with a source fallback when a binary is rejected.
 
 ## v31.0.1 (2026-12-04)
 
